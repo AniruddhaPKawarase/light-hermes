@@ -1,0 +1,13 @@
+services:
+  light-hermes:
+    build: .
+    volumes:
+      - state:/data
+      - ./repos:/repos
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LIGHT_HERMES_DB=/data/state.db
+    restart: unless-stopped
+
+volumes:
+  state: {}
